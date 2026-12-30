@@ -6,7 +6,7 @@ A tiny tool that searches Amazon for a keyword (or watches a list of ASINs) and 
 price snapshots to a CSV, so you can build a price history over time with cron.
 
 Scraping Amazon directly means CAPTCHAs, rotating proxies and broken selectors. This example
-uses the [ScrapeAtlas](https://scrapeatlas.com) public-data API instead, which returns
+uses the [ScrapeAtlas Amazon Scraper API](https://scrapeatlas.com/amazon-scraper-api/) instead, which returns
 structured JSON (`price.current`, `price.original`, `rating.average`, ...). New accounts get
 100 free credits; one successful request = 1 credit, failed requests are free.
 
@@ -27,7 +27,7 @@ Run it daily (`0 8 * * * python price_tracker.py --asin ...`) and `prices.csv` b
 | GET | `/v1/amazon/product` | `asin` (req), `country` |
 
 Auth: `x-api-key` header. Pagination: pass `pagination.next_cursor` back as `cursor`
-(each page is a separate request). Full reference: <https://scrapeatlas.com/docs/>.
+(each page is a separate request). Full reference: [Amazon API docs](https://scrapeatlas.com/docs/platforms/amazon/).
 
 ## Notes
 - Check `status`: `partial` = usable data with some fields missing (see `coverage.warnings`).
